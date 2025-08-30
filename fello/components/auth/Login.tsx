@@ -8,8 +8,10 @@ import {
   Alert,
   ActivityIndicator 
 } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
 import { supabase } from '@/lib/supabase'
 import { router } from 'expo-router'
+import { Colors } from '@/constants/Colors'
 
 interface LoginProps {
   onSwitchToSignup: () => void
@@ -19,6 +21,7 @@ export default function Login({ onSwitchToSignup }: LoginProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const colors = Colors.light
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -46,46 +49,57 @@ export default function Login({ onSwitchToSignup }: LoginProps) {
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Welcome to Fello</Text>
-      <Text style={styles.subtitle}>Sign in to your account</Text>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.title, { color: colors.text }]}>Welcome to Fello</Text>
+      <Text style={[styles.subtitle, { color: colors.secondary }]}>Sign in to your account</Text>
       
       <View style={styles.form}>
-        <TextInput
-          style={styles.input}
-          placeholder="Email"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoComplete="email"
-        />
+        <View style={styles.inputContainer}>
+          <Ionicons name="mail" size={20} color={colors.icon} style={styles.inputIcon} />
+          <TextInput
+            style={[styles.input, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]}
+            placeholder="Email"
+            placeholderTextColor={colors.icon}
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoComplete="email"
+          />
+        </View>
         
-        <TextInput
-          style={styles.input}
-          placeholder="Password"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          autoComplete="password"
-        />
+        <View style={styles.inputContainer}>
+          <Ionicons name="lock-closed" size={20} color={colors.icon} style={styles.inputIcon} />
+          <TextInput
+            style={[styles.input, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]}
+            placeholder="Password"
+            placeholderTextColor={colors.icon}
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            autoComplete="password"
+          />
+        </View>
         
         <TouchableOpacity 
-          style={[styles.button, loading && styles.buttonDisabled]} 
+          style={[styles.button, { backgroundColor: loading ? colors.disabled : colors.accent }, loading && styles.buttonDisabled]} 
           onPress={handleLogin}
           disabled={loading}
         >
           {loading ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color={colors.disabledText} />
           ) : (
-            <Text style={styles.buttonText}>Sign In</Text>
+            <>
+              <Ionicons name="log-in" size={20} color="#fff" style={styles.buttonIcon} />
+              <Text style={styles.buttonText}>Sign In</Text>
+            </>
           )}
         </TouchableOpacity>
         
         <View style={styles.switchContainer}>
-          <Text style={styles.switchText}>Don't have an account? </Text>
+          <Text style={[styles.switchText, { color: colors.secondary }]}>Don't have an account? </Text>
           <TouchableOpacity onPress={onSwitchToSignup}>
-            <Text style={styles.switchLink}>Sign Up</Text>
+            <Text style={[styles.switchLink, { color: colors.accent }]}>Sign Up</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -97,59 +111,70 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    padding: 20,
-    backgroundColor: '#f5f5f5',
+    padding: 24,
   },
   title: {
     fontSize: 32,
     fontWeight: 'bold',
     textAlign: 'center',
     marginBottom: 8,
-    color: '#333',
   },
   subtitle: {
     fontSize: 16,
     textAlign: 'center',
     marginBottom: 40,
-    color: '#666',
   },
   form: {
     width: '100%',
   },
+  inputContainer: {
+    position: 'relative',
+    marginBottom: 16,
+  },
+  inputIcon: {
+    position: 'absolute',
+    left: 16,
+    top: 16,
+    zIndex: 1,
+  },
   input: {
-    backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 8,
-    padding: 15,
-    marginBottom: 15,
+    borderRadius: 12,
+    paddingLeft: 50,
+    paddingRight: 16,
+    paddingVertical: 16,
     fontSize: 16,
   },
   button: {
-    backgroundColor: '#007AFF',
-    borderRadius: 8,
-    padding: 15,
+    flexDirection: 'row',
+    borderRadius: 12,
+    padding: 16,
     alignItems: 'center',
-    marginTop: 10,
+    justifyContent: 'center',
+    marginTop: 16,
+    gap: 8,
   },
   buttonDisabled: {
-    backgroundColor: '#ccc',
+    opacity: 0.6,
+  },
+  buttonIcon: {
+    marginRight: 4,
   },
   buttonText: {
     color: '#fff',
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   switchContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 20,
+    marginTop: 24,
   },
   switchText: {
-    color: '#666',
+    fontSize: 14,
   },
   switchLink: {
-    color: '#007AFF',
-    fontWeight: 'bold',
+    fontSize: 14,
+    fontWeight: '600',
   },
 })

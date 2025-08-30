@@ -7,16 +7,18 @@ import Animated, {
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
+import { Ionicons } from '@expo/vector-icons';
 
-import { ThemedText } from '@/components/ThemedText';
+import { Colors } from '@/constants/Colors';
 
 export function HelloWave() {
   const rotationAnimation = useSharedValue(0);
+  const iconColor = Colors.light.accent;
 
   useEffect(() => {
     rotationAnimation.value = withRepeat(
       withSequence(withTiming(25, { duration: 150 }), withTiming(0, { duration: 150 })),
-      4 // Run the animation 4 times
+      4
     );
   }, [rotationAnimation]);
 
@@ -26,15 +28,13 @@ export function HelloWave() {
 
   return (
     <Animated.View style={animatedStyle}>
-      <ThemedText style={styles.text}>👋</ThemedText>
+      <Ionicons name="hand-right" size={28} color={iconColor} style={styles.icon} />
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  text: {
-    fontSize: 28,
-    lineHeight: 32,
+  icon: {
     marginTop: -6,
   },
 });

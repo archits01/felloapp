@@ -1,22 +1,26 @@
 import { Image } from 'expo-image';
 import { Platform, StyleSheet, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import { HelloWave } from '@/components/HelloWave';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { useAuth } from '@/contexts/AuthContext';
+import { Colors } from '@/constants/Colors';
 
 export default function HomeScreen() {
   const { session, signOut } = useAuth();
+  const iconColor = Colors.light.icon;
+  const dangerColor = Colors.light.danger;
 
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
+      headerBackgroundColor={{ light: Colors.light.primary, dark: Colors.dark.primary }}
       headerImage={
         <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+          source={require('@/assets/images/fellologo.png')}
+          style={styles.felloLogo}
         />
       }>
       <ThemedView style={styles.titleContainer}>
@@ -32,15 +36,35 @@ export default function HomeScreen() {
       </ThemedView>
       
       <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Getting Started</ThemedText>
-        <ThemedText>
-          Explore the app and discover all the features we have to offer.
-          Tap the Explore tab to learn more.
-        </ThemedText>
+        <ThemedView style={styles.featureRow}>
+          <Ionicons name="trending-up" size={24} color={iconColor} />
+          <ThemedView style={styles.featureContent}>
+            <ThemedText type="subtitle">Analytics & Insights</ThemedText>
+            <ThemedText>
+              Track your progress and get detailed insights about your activities.
+            </ThemedText>
+          </ThemedView>
+        </ThemedView>
+      </ThemedView>
+
+      <ThemedView style={styles.stepContainer}>
+        <ThemedView style={styles.featureRow}>
+          <Ionicons name="settings" size={24} color={iconColor} />
+          <ThemedView style={styles.featureContent}>
+            <ThemedText type="subtitle">Customizable Settings</ThemedText>
+            <ThemedText>
+              Personalize your experience with flexible configuration options.
+            </ThemedText>
+          </ThemedView>
+        </ThemedView>
       </ThemedView>
       
       <ThemedView style={styles.stepContainer}>
-        <TouchableOpacity style={styles.signOutButton} onPress={signOut}>
+        <TouchableOpacity 
+          style={[styles.signOutButton, { backgroundColor: dangerColor }]} 
+          onPress={signOut}
+        >
+          <Ionicons name="log-out" size={20} color="#fff" style={styles.buttonIcon} />
           <ThemedText style={styles.signOutText}>Sign Out</ThemedText>
         </TouchableOpacity>
       </ThemedView>
@@ -58,19 +82,33 @@ const styles = StyleSheet.create({
     gap: 8,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
+  felloLogo: {
+    height: 120,
+    width: 120,
+    bottom: 20,
+    right: 20,
     position: 'absolute',
   },
+  featureRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 16,
+  },
+  featureContent: {
+    flex: 1,
+    gap: 4,
+  },
   signOutButton: {
-    backgroundColor: '#ff3b30',
-    padding: 12,
-    borderRadius: 8,
+    flexDirection: 'row',
+    padding: 16,
+    borderRadius: 12,
     alignItems: 'center',
+    justifyContent: 'center',
     marginTop: 20,
+    gap: 8,
+  },
+  buttonIcon: {
+    marginRight: 4,
   },
   signOutText: {
     color: '#fff',

@@ -1,93 +1,123 @@
 import { Image } from 'expo-image';
 import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import { Collapsible } from '@/components/Collapsible';
 import { ExternalLink } from '@/components/ExternalLink';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
-import { IconSymbol } from '@/components/ui/IconSymbol';
+import { Colors } from '@/constants/Colors';
 
 export default function TabTwoScreen() {
+  const iconColor = Colors.light.icon;
+  const colors = Colors.light;
+  
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
+      headerBackgroundColor={{ light: colors.card, dark: Colors.dark.card }}
       headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
+        <Ionicons
+          name="compass"
+          size={120}
+          color={colors.secondary}
           style={styles.headerImage}
         />
       }>
       <ThemedView style={styles.titleContainer}>
+        <Ionicons name="compass" size={28} color={iconColor} />
         <ThemedText type="title">Explore</ThemedText>
       </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
+      <ThemedText>Discover the powerful features and capabilities of Fello.</ThemedText>
       <Collapsible title="File-based routing">
+        <ThemedView style={styles.featureHeader}>
+          <Ionicons name="code-slash" size={20} color={colors.accent} />
+          <ThemedText type="subtitle" style={styles.featureTitle}>Smart Navigation</ThemedText>
+        </ThemedView>
         <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
+          Built with Expo Router for seamless navigation between{' '}
+          <ThemedText type="defaultSemiBold">Home</ThemedText> and{' '}
+          <ThemedText type="defaultSemiBold">Explore</ThemedText> sections.
         </ThemedText>
         <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
+          <ThemedView style={styles.linkContainer}>
+            <Ionicons name="open" size={16} color={colors.accent} />
+            <ThemedText type="link">Learn more about routing</ThemedText>
+          </ThemedView>
         </ExternalLink>
       </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
+      <Collapsible title="Cross-platform compatibility">
+        <ThemedView style={styles.featureHeader}>
+          <Ionicons name="phone-portrait" size={20} color={colors.accent} />
+          <ThemedText type="subtitle" style={styles.featureTitle}>Universal Access</ThemedText>
+        </ThemedView>
         <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
+          Experience Fello across all your devices - Android, iOS, and web platforms with consistent performance and design.
         </ThemedText>
       </Collapsible>
-      <Collapsible title="Images">
+      <Collapsible title="Rich media support">
+        <ThemedView style={styles.featureHeader}>
+          <Ionicons name="image" size={20} color={colors.accent} />
+          <ThemedText type="subtitle" style={styles.featureTitle}>Optimized Assets</ThemedText>
+        </ThemedView>
         <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
+          High-quality images and media optimized for different screen densities and device capabilities.
         </ThemedText>
-        <Image source={require('@/assets/images/react-logo.png')} style={{ alignSelf: 'center' }} />
+        <Image source={require('@/assets/images/fellologo.png')} style={styles.centeredImage} />
         <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
+          <ThemedView style={styles.linkContainer}>
+            <Ionicons name="open" size={16} color={colors.accent} />
+            <ThemedText type="link">Learn about image optimization</ThemedText>
+          </ThemedView>
         </ExternalLink>
       </Collapsible>
-      <Collapsible title="Custom fonts">
+      <Collapsible title="Typography system">
+        <ThemedView style={styles.featureHeader}>
+          <Ionicons name="text" size={20} color={colors.accent} />
+          <ThemedText type="subtitle" style={styles.featureTitle}>Beautiful Text</ThemedText>
+        </ThemedView>
         <ThemedText>
-          Open <ThemedText type="defaultSemiBold">app/_layout.tsx</ThemedText> to see how to load{' '}
+          Professional typography with custom fonts like{' '}
           <ThemedText style={{ fontFamily: 'SpaceMono' }}>
-            custom fonts such as this one.
+            SpaceMono for code and emphasis.
           </ThemedText>
         </ThemedText>
         <ExternalLink href="https://docs.expo.dev/versions/latest/sdk/font">
-          <ThemedText type="link">Learn more</ThemedText>
+          <ThemedView style={styles.linkContainer}>
+            <Ionicons name="open" size={16} color={colors.accent} />
+            <ThemedText type="link">Explore font system</ThemedText>
+          </ThemedView>
         </ExternalLink>
       </Collapsible>
-      <Collapsible title="Light and dark mode components">
+      <Collapsible title="Adaptive theming">
+        <ThemedView style={styles.featureHeader}>
+          <Ionicons name="color-palette" size={20} color={colors.accent} />
+          <ThemedText type="subtitle" style={styles.featureTitle}>Smart Themes</ThemedText>
+        </ThemedView>
         <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
+          Intelligent theme adaptation that responds to system preferences with professional color palettes and smooth transitions.
         </ThemedText>
         <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
+          <ThemedView style={styles.linkContainer}>
+            <Ionicons name="open" size={16} color={colors.accent} />
+            <ThemedText type="link">Discover theming system</ThemedText>
+          </ThemedView>
         </ExternalLink>
       </Collapsible>
-      <Collapsible title="Animations">
+      <Collapsible title="Smooth animations">
+        <ThemedView style={styles.featureHeader}>
+          <Ionicons name="flash" size={20} color={colors.accent} />
+          <ThemedText type="subtitle" style={styles.featureTitle}>Fluid Interactions</ThemedText>
+        </ThemedView>
         <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful <ThemedText type="defaultSemiBold">react-native-reanimated</ThemedText>{' '}
-          library to create a waving hand animation.
+          Delightful micro-interactions and smooth transitions powered by{' '}
+          <ThemedText type="defaultSemiBold">react-native-reanimated</ThemedText>{' '}
+          for enhanced user experience.
         </ThemedText>
         {Platform.select({
           ios: (
             <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
+              Features like parallax scrolling create immersive, native-feeling interfaces.
             </ThemedText>
           ),
         })}
@@ -98,13 +128,34 @@ export default function TabTwoScreen() {
 
 const styles = StyleSheet.create({
   headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
+    bottom: 40,
+    right: 40,
     position: 'absolute',
   },
   titleContainer: {
     flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  featureHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 8,
+    marginBottom: 8,
+  },
+  featureTitle: {
+    fontSize: 16,
+  },
+  linkContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 8,
+  },
+  centeredImage: {
+    alignSelf: 'center',
+    width: 80,
+    height: 80,
+    marginVertical: 16,
   },
 });
